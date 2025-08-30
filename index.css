@@ -1,0 +1,289 @@
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: #333;
+  line-height: 2;
+}
+
+/* Контейнеры */
+.content {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap; /* позволит колонкам становиться друг под другом */
+}
+
+/* Левая колонка */
+.left-container {
+  width: 20%;
+  background-color: rgb(44, 44, 44);
+  padding: 0 30px;
+  gap: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.picture-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.picture-container img {
+  width: 70%;
+  height: auto;
+  max-width: 100%;
+}
+
+.education {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contacts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contact {
+  width: 90%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  background-color: rgb(69 68 68);
+  border-radius: 10px;
+  gap: 15px;
+  padding: 5px 10px;
+}
+
+.contact-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-info {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.contact-info p,
+.contact-info a {
+  margin: 0;
+}
+
+.contact-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.yellow-div {
+  background-color: rgb(255 204 52);
+  height: 100%;
+  width: 25%;
+  border-radius: 10px;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column; /* сверху вниз */
+  gap: 20px; /* расстояние между top и bottom */
+}
+/* Правая колонка */
+.right-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  width: 100%;
+  height: 300px;
+  margin: 40px 0;
+  padding-left: 30px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  /* Градиент: слева жёлтый, справа тёмно-серый */
+  background: linear-gradient(to right, rgb(255, 204, 52) 15%, rgb(79, 79, 79) 100%);
+}
+
+
+.title p {
+  color: #333;
+}
+
+.main-info {
+  flex: 1;
+  width: 100%;
+}
+
+.text-info {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.text-info p {
+  color: #000000;
+}
+
+/* Глобальные стили текста */
+.text {
+  font-family: "Montserrat", "Inter", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 2.2px;
+  color: #fff;
+}
+
+.text-small {
+  font-size: 18px;
+}
+
+.text-medium {
+  font-size: 28px;
+}
+
+.text-big {
+  font-size: 48px;
+}
+
+.title-color {
+  color: rgb(255 204 52);
+}
+
+.without-margin {
+  margin: 0;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Экраны до 1200px */
+@media (max-width: 1200px) {
+  .left-container {
+    width: 25%;
+    padding: 0 20px;
+  }
+
+  .text-big {
+    font-size: 42px;
+  }
+}
+
+/* Экраны до 992px (планшеты) */
+@media (max-width: 992px) {
+  .left-container {
+    width: 30%;
+  }
+
+  .text-small {
+    font-size: 16px;
+  }
+
+  .text-medium {
+    font-size: 24px;
+  }
+
+  .text-big {
+    font-size: 36px;
+  }
+
+  .title {
+    height: 150px;
+    margin: 30px 0;
+  }
+}
+
+/* Экраны до 768px (маленькие планшеты и большие телефоны) */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .left-container {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .contacts-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .contact {
+    width: auto;
+    min-width: 150px;
+  }
+
+  .title {
+    height: auto;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .text-big {
+    font-size: 28px;
+  }
+}
+
+/* Экраны до 480px (телефоны) */
+@media (max-width: 480px) {
+  .text-small {
+    font-size: 14px;
+  }
+
+  .text-medium {
+    font-size: 18px;
+  }
+
+  .text-big {
+    font-size: 22px;
+  }
+
+  .contact {
+    gap: 8px;
+    padding: 5px;
+  }
+
+  .contact-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .title {
+    padding: 15px;
+  }
+}
